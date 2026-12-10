@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud-Based Hospital Appointment Booking System</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: { fontFamily: {
+    serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+    sans: ['"Public Sans"', 'system-ui', 'sans-serif'] },
+    colors: { ink: '#14302f', teal: { 700: '#0f6b6b', 50: '#eef6f6', 100: '#d6eaea' } } } }
+}
+</script>
+<style>
+  @media print { header { break-after: page; } section { break-inside: avoid; } }
+</style>
+</head>
+<body class="bg-white font-sans text-slate-800 antialiased">
+
+<header class="bg-ink text-white min-h-[60vh] flex items-center">
+  <div class="max-w-4xl mx-auto px-6 py-20">
+    <p class="text-teal-100 mb-4">Cloud Computing Project · Academic Project Report</p>
+    <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight">Cloud-Based Hospital Appointment Booking System</h1>
+    <p class="mt-10 text-lg">Vasudevareddy Jonnalagadda</p>
+    <p class="text-teal-100">Student ID 2952900</p>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 py-16 space-y-16">
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">Executive Summary</h2>
+  <p class="leading-relaxed mb-3">The Cloud-Based Hospital Appointment Booking System is a web application designed to make hospital appointment management faster and easier. Patients can create accounts, log in securely, search for doctors, check available dates and time slots, book appointments, view existing appointments, and cancel appointments online. Doctors and authorised staff can review and manage appointments through a dashboard.</p>
+  <p class="leading-relaxed">The project uses a cloud-based architecture so that appointment and user information can be stored centrally and accessed from different locations and devices. The architecture contains a frontend, backend, REST API, cloud database, and cloud hosting/storage components. Examples identified include AWS RDS or Firebase for the database and AWS EC2 or Azure App Service for hosting.</p>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">1. Introduction</h2>
+  <p class="leading-relaxed mb-3">The hospital appointment process can involve queues, repeated telephone calls, or visits to the hospital. Manual and paper-based records can also create problems such as duplicate bookings, lost information, confusion about availability, delayed updates, and additional administrative work. This project proposes a centralised online appointment system to address these issues.</p>
+  <p class="leading-relaxed">The system provides a convenient digital process for patients while giving doctors and staff a central place to view and manage appointments.</p>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">2. Problem Statement</h2>
+  <p class="leading-relaxed mb-3">Patients may need to stand in queues, make repeated calls, or visit a hospital in person to arrange an appointment. These processes can be inconvenient, particularly when the hospital is busy.</p>
+  <p class="leading-relaxed">Manual records can result in duplicate bookings, lost information, uncertainty about doctor availability, delayed updates, and extra administrative work. A centralised online appointment system can provide a single place for managing appointment information.</p>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">3. Aim and Objectives</h2>
+  <p class="leading-relaxed mb-4">The main aim is to develop a cloud-based web application that simplifies hospital appointment booking and management.</p>
+  <ul class="list-disc pl-6 space-y-1 marker:text-teal-700">
+    <li>Provide online appointment booking.</li>
+    <li>Provide secure user management through registration and login.</li>
+    <li>Allow patients to search for doctors by department or speciality.</li>
+    <li>Allow patients to view available dates and time slots.</li>
+    <li>Allow users to book and manage appointments.</li>
+    <li>Store appointment and user information securely in the cloud.</li>
+    <li>Provide doctors and authorised staff with a dashboard for appointment management.</li>
+    <li>Improve efficiency by reducing manual appointment administration.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">4. Scope of the System</h2>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Area</th><th class="p-3">Scope</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Patient access</td><td class="p-3">Registration, secure login, doctor search, availability checking, booking, cancellation, and appointment history.</td></tr>
+        <tr><td class="p-3 font-medium">Doctor/staff access</td><td class="p-3">Dashboard access for authorised users to view and manage appointments.</td></tr>
+        <tr><td class="p-3 font-medium">Appointment management</td><td class="p-3">Creation and management of upcoming appointments and access to previous appointment information.</td></tr>
+        <tr><td class="p-3 font-medium">Cloud storage</td><td class="p-3">Central storage of user and appointment information using cloud services.</td></tr>
+        <tr><td class="p-3 font-medium">Web access</td><td class="p-3">Browser-based access from different locations and devices.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">5. Key Features</h2>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Feature</th><th class="p-3">Description</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Registration &amp; Login</td><td class="p-3">Patients create accounts and log in securely.</td></tr>
+        <tr><td class="p-3 font-medium">Doctor Search</td><td class="p-3">Users can search doctors by department or speciality.</td></tr>
+        <tr><td class="p-3 font-medium">Appointment Availability</td><td class="p-3">The system displays available dates and time slots.</td></tr>
+        <tr><td class="p-3 font-medium">Booking Management</td><td class="p-3">Patients can book and manage existing appointments.</td></tr>
+        <tr><td class="p-3 font-medium">Doctor / Staff Dashboard</td><td class="p-3">Authorised staff can view and manage appointments.</td></tr>
+        <tr><td class="p-3 font-medium">Appointment History</td><td class="p-3">Users can view previous and upcoming appointments.</td></tr>
+        <tr><td class="p-3 font-medium">Cloud Storage</td><td class="p-3">Data is stored using cloud services rather than only on a local computer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">6. Cloud Architecture</h2>
+  <p class="leading-relaxed mb-4">The project uses a layered cloud architecture. Each component has a specific role in delivering the appointment booking service.</p>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Component</th><th class="p-3">Role</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Frontend</td><td class="p-3">The browser-based interface used by patients and staff. Technologies identified include HTML, CSS, JavaScript, React, or Tailwind CSS.</td></tr>
+        <tr><td class="p-3 font-medium">Backend</td><td class="p-3">Handles application logic such as login, appointment booking, cancellation, and communication with the database.</td></tr>
+        <tr><td class="p-3 font-medium">REST API</td><td class="p-3">Connects the frontend and backend and allows data to be exchanged between application components.</td></tr>
+        <tr><td class="p-3 font-medium">Cloud Database</td><td class="p-3">Stores user and appointment information. AWS RDS or Firebase are identified as possible services.</td></tr>
+        <tr><td class="p-3 font-medium">Hosting &amp; Storage</td><td class="p-3">Hosted using AWS EC2 or Azure App Service, with cloud storage for documents, reports, and files.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-6">7. System Workflow</h2>
+  <ol class="space-y-4">
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">1</span><p><b>Create account</b> – The patient registers for a new account.</p></li>
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">2</span><p><b>Log in</b> – The patient logs into the system securely.</p></li>
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">3</span><p><b>Find a doctor</b> – The patient selects a department or searches for a doctor.</p></li>
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">4</span><p><b>View availability</b> – The system shows available dates and time slots.</p></li>
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">5</span><p><b>Confirm booking</b> – The patient selects a suitable slot and confirms the booking.</p></li>
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">6</span><p><b>Save to cloud</b> – Appointment information is stored in the cloud database.</p></li>
+    <li class="flex gap-4"><span class="shrink-0 w-8 h-8 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">7</span><p><b>Staff review</b> – Doctors or authorised staff view the appointment on their dashboard.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">8. Data Management</h2>
+  <p class="leading-relaxed mb-3">The system is designed around centralised cloud storage. User and appointment information is stored in a cloud database, allowing authorised parts of the application to access consistent information. Cloud storage can also be used for documents, reports, and files.</p>
+  <p class="leading-relaxed">Centralised storage is intended to reduce problems associated with separate local records and to make information available to authorised users through the application.</p>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">9. Security and Data Protection</h2>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Security Measure</th><th class="p-3">Purpose</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Access control</td><td class="p-3">Authentication ensures only registered users can log in. Patients manage their own appointments, doctors can view relevant appointments, and administrators manage the system.</td></tr>
+        <tr><td class="p-3 font-medium">Secure communication</td><td class="p-3">HTTPS/TLS is identified as a method for protecting data while it is transmitted.</td></tr>
+        <tr><td class="p-3 font-medium">Passwords and permissions</td><td class="p-3">Strong passwords and database permissions help prevent unauthorised access.</td></tr>
+        <tr><td class="p-3 font-medium">Encryption</td><td class="p-3">Encryption is identified as an additional measure for protecting stored information.</td></tr>
+        <tr><td class="p-3 font-medium">Backups</td><td class="p-3">Regular backups support recovery of information.</td></tr>
+        <tr><td class="p-3 font-medium">Audit logs</td><td class="p-3">Audit logs can help record system activity and support monitoring.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">10. Benefits of Cloud Computing</h2>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Benefit</th><th class="p-3">Description</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Accessibility</td><td class="p-3">Patients and staff can access the application from different locations and devices.</td></tr>
+        <tr><td class="p-3 font-medium">Centralised storage</td><td class="p-3">Information is held in a central cloud database.</td></tr>
+        <tr><td class="p-3 font-medium">Scalability</td><td class="p-3">Cloud infrastructure can scale as the number of users grows.</td></tr>
+        <tr><td class="p-3 font-medium">Backup &amp; recovery</td><td class="p-3">Cloud services can support automatic backup and recovery.</td></tr>
+        <tr><td class="p-3 font-medium">Availability</td><td class="p-3">Online access does not require a computer inside the hospital for every user.</td></tr>
+        <tr><td class="p-3 font-medium">Low maintenance</td><td class="p-3">Cloud infrastructure reduces the need to maintain physical servers on site.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">11. Functional Requirements</h2>
+  <ul class="list-disc pl-6 space-y-1 marker:text-teal-700">
+    <li>The system should allow patients to register an account.</li>
+    <li>The system should authenticate registered users.</li>
+    <li>The system should allow users to search for doctors.</li>
+    <li>The system should display available appointment dates and time slots.</li>
+    <li>The system should allow patients to confirm appointments.</li>
+    <li>The system should allow patients to view and manage appointments.</li>
+    <li>The system should allow authorised doctors/staff to review appointments.</li>
+    <li>The system should maintain appointment history.</li>
+    <li>The system should store relevant information in cloud services.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">12. Non-Functional Requirements</h2>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Requirement</th><th class="p-3">Description</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Security</td><td class="p-3">Use authentication, secure communication, access controls, and appropriate data protection.</td></tr>
+        <tr><td class="p-3 font-medium">Availability</td><td class="p-3">The application should be accessible online to authorised users.</td></tr>
+        <tr><td class="p-3 font-medium">Scalability</td><td class="p-3">The cloud infrastructure should support growth in users and appointment activity.</td></tr>
+        <tr><td class="p-3 font-medium">Usability</td><td class="p-3">The interface should make registration, doctor search, availability checking, and booking straightforward.</td></tr>
+        <tr><td class="p-3 font-medium">Reliability</td><td class="p-3">Cloud storage and backup mechanisms should support reliable access to information.</td></tr>
+        <tr><td class="p-3 font-medium">Maintainability</td><td class="p-3">A separated frontend, backend, API, and cloud database architecture can make maintenance easier.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">13. Testing Considerations</h2>
+  <p class="leading-relaxed mb-4">Testing should confirm that the major user journeys work as intended. The core workflow from account creation through staff review provides a practical basis for functional testing.</p>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Test Area</th><th class="p-3">Expected Check</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">Registration</td><td class="p-3">A patient can create an account.</td></tr>
+        <tr><td class="p-3 font-medium">Login</td><td class="p-3">Registered users can securely access the system.</td></tr>
+        <tr><td class="p-3 font-medium">Doctor search</td><td class="p-3">Doctors can be found by department or speciality.</td></tr>
+        <tr><td class="p-3 font-medium">Availability</td><td class="p-3">Available dates and time slots are displayed.</td></tr>
+        <tr><td class="p-3 font-medium">Booking</td><td class="p-3">A selected appointment can be confirmed and stored.</td></tr>
+        <tr><td class="p-3 font-medium">Appointment management</td><td class="p-3">Existing appointments can be viewed and managed.</td></tr>
+        <tr><td class="p-3 font-medium">Staff dashboard</td><td class="p-3">Authorised staff can review appointments.</td></tr>
+        <tr><td class="p-3 font-medium">Cloud storage</td><td class="p-3">Relevant information is saved to the cloud database.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">14. Future Enhancements</h2>
+  <div class="overflow-x-auto rounded-lg border border-teal-100">
+    <table class="w-full text-left">
+      <thead class="bg-teal-50 text-ink"><tr><th class="p-3 w-1/3">Enhancement</th><th class="p-3">Description</th></tr></thead>
+      <tbody class="divide-y divide-teal-100">
+        <tr><td class="p-3 font-medium">SMS &amp; Email Reminders</td><td class="p-3">Automatic reminders before appointments.</td></tr>
+        <tr><td class="p-3 font-medium">Online Payments</td><td class="p-3">Secure payment functionality where applicable.</td></tr>
+        <tr><td class="p-3 font-medium">Telemedicine</td><td class="p-3">Selected consultations through video calls.</td></tr>
+        <tr><td class="p-3 font-medium">Mobile Application</td><td class="p-3">A dedicated Android or iOS application.</td></tr>
+        <tr><td class="p-3 font-medium">AI Assistance</td><td class="p-3">A chatbot to help users find doctors and available slots.</td></tr>
+        <tr><td class="p-3 font-medium">Analytics Dashboard</td><td class="p-3">Reports on appointment patterns and resource usage.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">15. Conclusion</h2>
+  <p class="leading-relaxed mb-3">The Cloud-Based Hospital Appointment Booking System provides a digital approach to managing hospital appointments. Patients can register, search for doctors, check availability, and book and manage appointments online, while doctors and authorised staff can review appointments through a dashboard.</p>
+  <p class="leading-relaxed">The proposed cloud architecture provides centralised storage, online accessibility, scalability, backup and recovery support, and reduced dependence on physical servers. The project demonstrates how cloud computing can be applied to an appointment management scenario.</p>
+</section>
+
+<section>
+  <h2 class="font-serif text-3xl font-semibold text-ink mb-4">16. Project Information</h2>
+  <dl class="grid sm:grid-cols-[12rem_1fr] gap-y-2 rounded-lg bg-teal-50 p-6">
+    <dt class="font-semibold text-ink">Project Title</dt><dd>Cloud-Based Hospital Appointment Booking System</dd>
+    <dt class="font-semibold text-ink">Student Name</dt><dd>Vasudevareddy Jonnalagadda</dd>
+    <dt class="font-semibold text-ink">Student ID</dt><dd>2952900</dd>
+    <dt class="font-semibold text-ink">Project Area</dt><dd>Cloud Computing</dd>
+    <dt class="font-semibold text-ink">Application Type</dt><dd>Web Application</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer class="bg-ink text-teal-100 text-center py-6 text-sm">Cloud-Based Hospital Appointment Booking System | 2952900</footer>
+</body>
+</html>
